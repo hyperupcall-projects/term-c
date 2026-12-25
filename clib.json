@@ -1,0 +1,22 @@
+{
+  "name": "termc",
+  "version": "0.1.0",
+  "repo": "hyperupcall-projects/term-c",
+  "description": "Terminal string styling, measuring, slicing and wrapping",
+  "keywords": ["terminal", "ansi", "color", "unicode", "emoji"],
+  "license": "MPL-2.0",
+  "src": [
+    "include/termc.h",
+    "src/ansi.c",
+    "src/detect.c",
+    "src/internal.h",
+    "src/regex.c",
+    "src/regex_tables.h",
+    "src/slice.c",
+    "src/style.c",
+    "src/unicode.c",
+    "src/unicode_tables.h",
+    "src/util.c",
+    "src/wrap.c"
+  ]
+}

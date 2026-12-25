@@ -1,0 +1,16 @@
+{
+  "name": "termc",
+  "version": "0.1.0",
+  "description": "Terminal string styling, measuring, slicing and wrapping",
+  "homepage": "https://github.com/hyperupcall-projects/term-c",
+  "license": "MPL-2.0",
+  "dependencies": [
+    { "name": "vcpkg-cmake", "host": true },
+    { "name": "vcpkg-cmake-config", "host": true }
+  ],
+  "features": {
+    "tools": {
+      "description": "Build the strip-ansi program"
+    }
+  }
+}

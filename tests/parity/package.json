@@ -1,0 +1,25 @@
+{
+  "name": "termc-parity",
+  "private": true,
+  "type": "module",
+  "description": "Generates tests/parity/cases.txt from the JavaScript packages termc follows",
+  "scripts": {
+    "generate": "node generate.mjs 1 60 > cases.txt"
+  },
+  "dependencies": {
+    "ansi-regex": "6.6.0",
+    "ansi-styles": "7.0.0",
+    "emoji-regex": "11.0.0",
+    "has-ansi": "6.0.2",
+    "has-flag": "5.0.1",
+    "slice-ansi": "10.0.1",
+    "string-width": "9.0.0",
+    "strip-ansi": "8.0.0",
+    "supports-color": "11.0.0",
+    "supports-hyperlinks": "5.1.0",
+    "wrap-ansi": "11.0.0"
+  },
+  "overrides": {
+    "string-width": "9.0.0"
+  }
+}

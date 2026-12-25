@@ -1,0 +1,22 @@
+./: lib{termc} exe{strip-ansi} manifest doc{README.md} legal{LICENSE THIRD_PARTY_NOTICES.md}
+
+lib{termc}: src/{h c}{*} include/h{termc}
+
+c.poptions =+ "-I$src_root/include"
+src/obja{*} src/objs{*}: c.poptions += -DTERMC_BUILDING
+src/objs{*}: c.poptions += -DTERMC_SHARED
+
+lib{termc}: c.export.poptions = "-I$src_root/include"
+libs{termc}: c.export.poptions += -DTERMC_SHARED
+
+exe{strip-ansi}: cli/c{strip-ansi} lib{termc}
+
+exe{test_termc}: tests/c{test_termc} lib{termc}
+{
+  test = true
+  install = false
+}
+./: exe{test_termc}
+
+include/h{*}: install = include/
+src/h{*}: install = false

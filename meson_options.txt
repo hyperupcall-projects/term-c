@@ -1,0 +1,2 @@
+option('cli', type: 'feature', value: 'auto', description: 'Build the strip-ansi program (auto: unless a subproject)')
+option('tests', type: 'feature', value: 'auto', description: 'Build the tests (auto: unless a subproject)')

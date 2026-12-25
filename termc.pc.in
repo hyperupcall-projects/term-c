@@ -1,0 +1,10 @@
+prefix=@prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: termc
+Description: Terminal string styling, measuring, slicing and wrapping
+URL: https://github.com/hyperupcall-projects/term-c
+Version: @version@
+Libs: -L${libdir} -ltermc
+Cflags: -I${includedir} @cflags@

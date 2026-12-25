@@ -1,0 +1,35 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+licenses(["reciprocal"])
+
+cc_library(
+    name = "termc",
+    srcs = glob(["src/*.c", "src/*.h"]),
+    hdrs = ["include/termc.h"],
+    includes = ["include"],
+    local_defines = ["TERMC_BUILDING"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "strip-ansi",
+    srcs = ["cli/strip-ansi.c"],
+    visibility = ["//visibility:public"],
+    deps = [":termc"],
+)
+
+cc_test(
+    name = "test_termc",
+    size = "small",
+    srcs = ["tests/test_termc.c"],
+    deps = [":termc"],
+)
+
+cc_test(
+    name = "test_parity",
+    size = "small",
+    srcs = ["tests/cases.h", "tests/test_parity.c"],
+    args = ["$(location tests/parity/cases.txt)"],
+    data = ["tests/parity/cases.txt"],
+    deps = [":termc"],
+)

@@ -1,0 +1,45 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cmake:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        shared: ['OFF', 'ON']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DBUILD_SHARED_LIBS=${{ matrix.shared }} -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/prefix
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: cmake --install build --config Release
+      - run: cmake -S test_package -B build-consumer -DCMAKE_PREFIX_PATH=${{ github.workspace }}/prefix
+      - run: cmake --build build-consumer --config Release
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make check CFLAGS='-g -O1 -Werror -fsanitize=address,undefined -fno-sanitize-recover'
+
+  musl:
+    runs-on: ubuntu-latest
+    container: alpine:latest
+    steps:
+      - run: apk add gcc make musl-dev
+      - uses: actions/checkout@v4
+      - run: make check
+
+  package-managers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install meson && pipx install ninja && pipx install conan
+      - run: meson setup builddir && meson test -C builddir --print-errorlogs
+      - run: conan profile detect && conan create .
+      - run: bazel test //...

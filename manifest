@@ -1,0 +1,11 @@
+: 1
+name: libtermc
+version: 0.1.0
+language: c
+project: termc
+summary: Terminal string styling, measuring, slicing and wrapping
+license: MPL-2.0
+description-file: README.md
+url: https://github.com/hyperupcall-projects/term-c
+depends: * build2 >= 0.16.0
+depends: * bpkg >= 0.16.0
